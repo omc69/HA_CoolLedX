@@ -390,19 +390,32 @@ def images_to_animation_bytes(
     invert: bool = False,
     color_type: int = 0,
 ) -> list[int]:
-    """Encode each animation frame and concatenate."""
-    result: list[int] = []
-    for image in images:
-        result.extend(
-            image_to_draw_bytes(
-                image,
-                columns,
-                rows,
-                threshold=threshold,
-                invert=invert,
-                color_type=color_type,
-            )
+    """Encode animation frames in the order the sign reads them.
+
+    Single-color panels get the frames one after another. Color panels expect
+    the data grouped by plane, not by frame: the red plane of every frame, then
+    every green plane, then every blue plane (as in the CoolLED app's own
+    animations). Frame-by-frame RGB shows the wrong colors from frame two on.
+    """
+    encoded = [
+        image_to_draw_bytes(
+            image,
+            columns,
+            rows,
+            threshold=threshold,
+            invert=invert,
+            color_type=color_type,
         )
+        for image in images
+    ]
+    if color_type == COLOR_TYPE_SINGLE:
+        return [byte for frame in encoded for byte in frame]
+
+    result: list[int] = []
+    for plane in range(3):
+        for frame in encoded:
+            plane_size = len(frame) // 3
+            result.extend(frame[plane * plane_size : (plane + 1) * plane_size])
     return result
 
 
