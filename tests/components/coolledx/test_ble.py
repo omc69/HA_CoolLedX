@@ -221,12 +221,8 @@ async def test_retry_resolves_route_under_lock(hass, loaded_entry, monkeypatch):
             raise ConnectFailed("temporary failure")
         return True
 
-    monkeypatch.setattr(
-        "custom_components.coolledx.ble.ble_device_or_raise", lookup
-    )
-    monkeypatch.setattr(
-        "custom_components.coolledx.ble.radio_facts", lambda *args: {}
-    )
+    monkeypatch.setattr("custom_components.coolledx.ble.ble_device_or_raise", lookup)
+    monkeypatch.setattr("custom_components.coolledx.ble.radio_facts", lambda *args: {})
     await async_send(hass, loaded_entry.entry_id, sender)
     assert len(routes) == 2
     assert not lock.locked()

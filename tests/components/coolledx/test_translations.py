@@ -7,9 +7,7 @@ from pathlib import Path
 
 import pytest
 
-COMPONENT_DIR = (
-    Path(__file__).resolve().parents[3] / "custom_components" / "coolledx"
-)
+COMPONENT_DIR = Path(__file__).resolve().parents[3] / "custom_components" / "coolledx"
 STRINGS = COMPONENT_DIR / "strings.json"
 TRANSLATIONS = sorted((COMPONENT_DIR / "translations").glob("*.json"))
 

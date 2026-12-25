@@ -36,9 +36,7 @@ def test_manifest_metadata(manifest: dict) -> None:
     assert manifest["name"] == "CoolLedX"
     assert manifest["config_flow"] is True
     assert manifest["codeowners"] == ["@omc69"]
-    assert manifest["documentation"].startswith(
-        "https://github.com/omc69/HA_CoolLedX"
-    )
+    assert manifest["documentation"].startswith("https://github.com/omc69/HA_CoolLedX")
     assert manifest["issue_tracker"].startswith(
         "https://github.com/omc69/HA_CoolLedX/issues"
     )

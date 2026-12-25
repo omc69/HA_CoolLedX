@@ -281,6 +281,28 @@
           "description": "선택 인자: 단일 숫자 또는 다중 인자 명령용 리스트 (예: show_slot: 슬롯 번호 또는 순환할 슬롯 리스트 [1, 2, 3])."
         }
       }
+    },
+    "send_preset": {
+      "name": "프리셋 보내기",
+      "description": "미리 만든 콘텐츠를 보냅니다: 한 색상 깜박임 또는 스크롤 텍스트(ALARM, SOS).",
+      "fields": {
+        "preset": {
+          "name": "프리셋",
+          "description": "blink_*는 전체 패널을 한 색으로 깜박이고, scroll_*는 스크롤 텍스트를 표시합니다."
+        },
+        "mode": {
+          "name": "표시 모드",
+          "description": "스크롤 프리셋의 표시 모드(기본값 left)."
+        },
+        "color": {
+          "name": "텍스트 색상",
+          "description": "스크롤 프리셋의 텍스트 색상(기본값 red)."
+        },
+        "speed_ms": {
+          "name": "깜박임 속도",
+          "description": "깜박임 프리셋의 프레임당 시간(밀리초, 기본값 500)."
+        }
+      }
     }
   }
 }

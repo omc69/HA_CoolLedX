@@ -205,6 +205,7 @@ def _render_text_bitmap(
                         self.h = h
                         self.color = color
                         self.ch = ch
+
                     def __getitem__(self, pos):
                         col, row = pos
                         idx = row * self.w + col
@@ -213,24 +214,32 @@ def _render_text_bitmap(
                         return (0, 0, 0)
 
                 mask_pixels = MaskPixels(mask_data, width, height, text_color, channel)
-                plane_bytes.extend(_encode_column_plane(mask_pixels, width, height, channel, 128, False))
+                plane_bytes.extend(
+                    _encode_column_plane(
+                        mask_pixels, width, height, channel, 128, False
+                    )
+                )
             matrix.extend(plane_bytes)
     else:
         # Mono/7-color: single plane (luminance of text_color)
         plane_bytes: list[int] = []
         for mask_data, width in glyph_masks:
+
             class MaskPixels:
                 def __init__(self, mask, w, h):
                     self.mask = mask
                     self.w = w
                     self.h = h
+
                 def __getitem__(self, pos):
                     col, row = pos
                     idx = row * self.w + col
                     return (255, 255, 255) if self.mask[idx] else (0, 0, 0)
 
             mask_pixels = MaskPixels(mask_data, width, height)
-            plane_bytes.extend(_encode_column_plane(mask_pixels, width, height, None, 128, False))
+            plane_bytes.extend(
+                _encode_column_plane(mask_pixels, width, height, None, 128, False)
+            )
         matrix.extend(plane_bytes)
 
     return char_widths, matrix
@@ -251,7 +260,9 @@ def render_text_to_image(
 
     # Use bundled Galmuri font (has Cyrillic + Latin, pixel-perfect)
     font_size = max(10, int(height * 0.85))
-    font_path = Path(__file__).resolve().parents[2] / "fonts" / "galmuri" / "Galmuri14.ttf"
+    font_path = (
+        Path(__file__).resolve().parents[2] / "fonts" / "galmuri" / "Galmuri14.ttf"
+    )
     try:
         font = ImageFont.truetype(str(font_path), font_size)
     except OSError:

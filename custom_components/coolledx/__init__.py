@@ -68,6 +68,7 @@ from .drivers.coolled.text import (
     image_file_to_png_bytes,
     image_to_draw_bytes,
 )
+from .presets import MODE_NAMES, PRESET_NAMES, async_send_preset
 from .renderer import render_image
 from .services import (
     ADMIN_SERVICE_NAMES,
@@ -163,6 +164,16 @@ def _resolve_driver(entry: BleLedSignConfigEntry, data: BleLedSignBluetoothDevic
         return None
 
 
+SEND_PRESET_SCHEMA = vol.Schema(
+    {
+        vol.Required("preset"): vol.In(PRESET_NAMES),
+        vol.Optional("mode"): vol.In(MODE_NAMES),
+        vol.Optional("color"): cv.string,
+        vol.Optional("speed_ms"): vol.All(vol.Coerce(int), vol.Range(100, 5000)),
+    },
+    extra=vol.ALLOW_EXTRA,
+)
+
 # Keep the existing extensible write API while exposing its real schema to HA.
 WRITE_SERVICE_SCHEMA = vol.Schema(
     {vol.Optional("payload"): object},
@@ -254,6 +265,15 @@ async def async_setup_entry(hass: HomeAssistant, entry: BleLedSignConfigEntry) -
     async def send_command_service(service: ServiceCall) -> None:
         await _run_for_devices(hass, service, _send_command_to_device)
 
+    async def send_preset_service(service: ServiceCall) -> None:
+        await _run_for_devices(
+            hass,
+            service,
+            lambda hass_, entry_id, call: async_send_preset(
+                hass_, entry_id, dict(call.data)
+            ),
+        )
+
     for service_name in SERVICE_NAMES:
         if not hass.services.has_service(DOMAIN, service_name):
             handler = {
@@ -265,8 +285,12 @@ async def async_setup_entry(hass: HomeAssistant, entry: BleLedSignConfigEntry) -
                 "set_icon": set_icon_service,
                 "set_music": set_music_service,
                 "send_command": send_command_service,
+                "send_preset": send_preset_service,
             }[service_name]
-            schema = WRITE_SERVICE_SCHEMA if service_name == "write" else None
+            schema = {
+                "write": WRITE_SERVICE_SCHEMA,
+                "send_preset": SEND_PRESET_SCHEMA,
+            }.get(service_name)
             if service_name in ADMIN_SERVICE_NAMES:
                 async_register_admin_service(
                     hass, DOMAIN, service_name, handler, schema=schema

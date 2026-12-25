@@ -246,9 +246,7 @@ async def send_command(
         elif command == "turn_off":
             await client.turn_off()
         elif command == "brightness":
-            await client.set_brightness(
-                wire_brightness(int(value or 0), device.rows)
-            )
+            await client.set_brightness(wire_brightness(int(value or 0), device.rows))
         elif command == "speed":
             await client.set_speed(int(value or 0))
         elif command == "mode":

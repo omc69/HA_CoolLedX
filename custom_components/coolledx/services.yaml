@@ -276,3 +276,53 @@ send_command:
       example: [1, true, false]
       selector:
         object:
+
+send_preset:
+  target:
+    entity:
+      integration: coolledx
+  fields:
+    preset:
+      required: true
+      example: blink_red
+      selector:
+        select:
+          options:
+            - blink_red
+            - blink_green
+            - blink_blue
+            - blink_yellow
+            - blink_magenta
+            - blink_cyan
+            - blink_white
+            - scroll_alarm
+            - scroll_sos
+    mode:
+      required: false
+      default: left
+      selector:
+        select:
+          options:
+            - static
+            - left
+            - right
+            - up
+            - down
+            - snowflake
+            - picture
+            - laser
+    color:
+      required: false
+      default: red
+      example: red
+      selector:
+        text:
+    speed_ms:
+      required: false
+      default: 500
+      selector:
+        number:
+          min: 100
+          max: 5000
+          step: 50
+          unit_of_measurement: ms
