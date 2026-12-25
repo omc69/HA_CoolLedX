@@ -103,6 +103,8 @@ data:
   dry_run: false   # true only updates the render preview
 ```
 
+Or pick one in the **Motif** select entity (`select.coolledx_<id>_motif`); choosing an entry sends it right away, so it works directly on a dashboard.
+
 Motifs are made for 16x96 CoolLED color panels and are refused on other sizes. Each one is sent byte for byte; animations take about 2.7 s per frame to transfer at 50 ms packet delay.
 
 Source: the motif data comes from the assets of the CoolLED1248 Android app (version 2.7.12) and is converted by `scripts/build_motifs.py`. The maintainer considers it free to use. Logos and names of companies and products shown in some motifs are trademarks of their owners.

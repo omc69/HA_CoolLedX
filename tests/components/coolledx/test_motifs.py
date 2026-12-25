@@ -94,3 +94,23 @@ async def test_unknown_motif_is_refused(
             {"device_id": device_id, "motif": "x999"},
             blocking=True,
         )
+
+
+async def test_motif_select_sends_the_chosen_motif(
+    hass: HomeAssistant, loaded_entry: MockConfigEntry, transport: BleakTransport
+) -> None:
+    _as_16x96(hass, loaded_entry)
+    entity_id = "select.coolledx_ccddeeff_motif"
+    state = hass.states.get(entity_id)
+    assert state is not None
+    assert "d120 Eyeballs" in state.attributes["options"]
+    assert len(state.attributes["options"]) == 360
+    transport.clear()
+    await hass.services.async_call(
+        "select",
+        "select_option",
+        {"entity_id": entity_id, "option": "d120 Eyeballs"},
+        blocking=True,
+    )
+    assert transport.writes
+    assert hass.states.get(entity_id).state == "d120 Eyeballs"

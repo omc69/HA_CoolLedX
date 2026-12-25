@@ -231,6 +231,9 @@
           "stopwatch": "Stopwatch",
           "scoreboard": "Scoreboard"
         }
+      },
+      "motif": {
+        "name": "Motif"
       }
     },
     "switch": {

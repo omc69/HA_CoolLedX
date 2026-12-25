@@ -65,6 +65,9 @@
           "stopwatch": "스톱워치",
           "scoreboard": "점수판"
         }
+      },
+      "motif": {
+        "name": "모티프"
       }
     },
     "switch": {

@@ -20,6 +20,7 @@ from .const import (
 )
 from .device import build_device_info, driver_supports, get_entry_driver
 from .drivers import send_command
+from .motifs import async_send_motif, load_motifs
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -35,7 +36,46 @@ async def async_setup_entry(
     driver = get_entry_driver(hass, entry.entry_id)
     if driver is not None and driver.display_modes:
         entities.append(BleLedSignDisplayModeSelect(hass, entry))
+    if driver is not None and getattr(driver, "driver_id", "") == "coolled":
+        motifs = await hass.async_add_executor_job(load_motifs)
+        entities.append(CoolLedMotifSelect(hass, entry, motifs))
     async_add_entities(entities)
+
+
+class CoolLedMotifSelect(RestoreEntity, SelectEntity):
+    """Pick a bundled motif; choosing one sends it to the sign."""
+
+    _attr_has_entity_name = True
+    _attr_translation_key = "motif"
+    _attr_icon = "mdi:image-multiple"
+
+    def __init__(self, hass: HomeAssistant, entry: ConfigEntry, motifs) -> None:
+        address = hass.data[DOMAIN][entry.entry_id]["address"]
+        self._hass = hass
+        self._entry_id = entry.entry_id
+        self._address = address
+        self._identifier = address.replace(":", "")[-8:].upper()
+        self._attr_unique_id = f"coolledx_{self._identifier}_motif"
+        self._ids = {f"{m.id} {m.name}": m.id for m in motifs.values()}
+        self._attr_options = list(self._ids)
+        self._attr_current_option = None
+
+    @property
+    def device_info(self) -> DeviceInfo:
+        return build_device_info(self._address)
+
+    async def async_select_option(self, option: str) -> None:
+        if option not in self._ids:
+            raise HomeAssistantError(f"Unknown motif: {option}")
+        await async_send_motif(self._hass, self._entry_id, {"motif": self._ids[option]})
+        self._attr_current_option = option
+        self.async_write_ha_state()
+
+    async def async_added_to_hass(self) -> None:
+        await super().async_added_to_hass()
+        last_state = await self.async_get_last_state()
+        if last_state is not None and last_state.state in self._ids:
+            self._attr_current_option = last_state.state
 
 
 class BleLedSignModeSelect(RestoreEntity, SelectEntity):
