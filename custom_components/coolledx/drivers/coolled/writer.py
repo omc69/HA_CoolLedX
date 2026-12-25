@@ -7,7 +7,13 @@ from asyncio import sleep, to_thread
 
 from bleak import BleakClient, BleakError
 from bleak.backends.device import BLEDevice
-from blesession import Notifications, SessionTrace, guarded_write
+from blesession import (
+    Notifications,
+    NotificationTimeout,
+    SessionTrace,
+    WriteTimeout,
+    guarded_write,
+)
 from PIL import Image
 
 from ...ble import AuthenticationRejected, request_mtu_once, run_protocol
@@ -136,9 +142,27 @@ class CoolledClient:
         await self._write(cmd_music(heights, colors))
 
     async def _send_chunked_transfer(self, frames: list[bytes]) -> None:
-        for frame in frames:
+        """Send transfer packets, resending one that is refused or unanswered.
+
+        Like the CoolLED app, a packet is sent again (up to MAX_PACKET_RETRIES
+        times) when the sign rejects it or does not answer within
+        RESPONSE_TIMEOUT_S. A write that itself times out is not retried here.
+        """
+        for index, frame in enumerate(frames):
             for attempt in range(1, MAX_PACKET_RETRIES + 1):
-                response = await self._write(frame, wait_response=True)
+                try:
+                    response = await self._write(frame, wait_response=True)
+                except NotificationTimeout as err:
+                    if isinstance(err, WriteTimeout) or attempt == MAX_PACKET_RETRIES:
+                        raise
+                    _LOGGER.debug(
+                        "Transfer packet %s/%s unanswered, resend %s/%s",
+                        index + 1,
+                        len(frames),
+                        attempt,
+                        MAX_PACKET_RETRIES,
+                    )
+                    continue
                 if response[-1] == 0x00:
                     break
                 _LOGGER.warning(
