@@ -293,14 +293,18 @@ def payload_example_adapter(loaded_entry):
     from homeassistant.core import ServiceCall
 
     from custom_components.coolledx.drivers.coolled.colors import get_palette
-    from custom_components.coolledx.renderer import _make_context, render_image
+    from custom_components.coolledx.renderer import (
+        WRITE_FONT,
+        _make_context,
+        render_image,
+    )
 
     def factory(hass, metadata, action, schema_data):
         from hass_standards_payload import PreparedPayload
 
         device = hass.data[DOMAIN][loaded_entry.entry_id]["data"].device
         palette = list(dict.fromkeys(get_palette(device.color_type).values()))
-        context = _make_context(hass, default_font="Galmuri14.ttf", palette=palette)
+        context = _make_context(hass, default_font=WRITE_FONT, palette=palette)
         service_kwargs = {"domain": DOMAIN, "service": "write", "data": schema_data}
         if "hass" in signature(ServiceCall).parameters:
             service_kwargs["hass"] = hass
