@@ -7,7 +7,7 @@ A Home Assistant custom integration for CoolLED, CoolLEDX, iLed and iPixel Color
 [![Tests](https://img.shields.io/github/actions/workflow/status/omc69/HA_CoolLedX/tests.yml?branch=master&style=flat&label=Tests)](https://github.com/omc69/HA_CoolLedX/actions/workflows/tests.yml)
 [![License](https://img.shields.io/github/license/omc69/HA_CoolLedX?style=flat)](LICENSE)
 
-![LED Sign](custom_components/coolledx/brand/logo.png)
+![CoolLedX](custom_components/coolledx/brand/logo.png)
 
 ## Origin
 

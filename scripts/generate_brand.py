@@ -25,6 +25,7 @@ CYAN = "#38bdf8"
 YELLOW = "#ffd23f"
 CORAL = "#ff5c77"
 WORDMARK = "#e0a100"
+WORDMARK_TEXT = "CoolLedX"
 
 # 11 columns x 5 rows pixel-matrix pattern spelling "LED".
 LED_BITMAP = [
@@ -192,10 +193,10 @@ def main() -> None:
 
     # Pillow bundles Aileron Regular, so regeneration needs no system fonts.
     font = ImageFont.load_default(size=320)
-    bounds = font.getbbox("LED Sign")
+    bounds = font.getbbox(WORDMARK_TEXT)
     wordmark = Image.new("RGBA", (bounds[2] - bounds[0], bounds[3] - bounds[1]))
     ImageDraw.Draw(wordmark).text(
-        (-bounds[0], -bounds[1]), "LED Sign", font=font, fill=WORDMARK
+        (-bounds[0], -bounds[1]), WORDMARK_TEXT, font=font, fill=WORDMARK
     )
     wordmark = wordmark.crop(wordmark.getbbox())
     gap = 96 + ((SIZE + 96 + wordmark.width) % 2)
