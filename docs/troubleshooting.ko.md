@@ -35,7 +35,7 @@
 
 이미지 엔티티로 렌더링 내용을 확인할 수 있습니다:
 
-- `image.<기기>_render_preview`: `ble_led_sign.write` 호출 시 `dry_run: true` 옵션을 주면 실제 BLE 전송 없이 생성된 미리보기 이미지를 확인할 수 있습니다. 레이아웃 테스트에 유용합니다.
+- `image.<기기>_render_preview`: `coolledx.write` 호출 시 `dry_run: true` 옵션을 주면 실제 BLE 전송 없이 생성된 미리보기 이미지를 확인할 수 있습니다. 레이아웃 테스트에 유용합니다.
 - `image.<기기>_last_sent_display`: 전광판에 성공적으로 전송 완료된 마지막 비트맵 이미지를 표시합니다.
 
 ## 문제가 계속되는 경우
@@ -47,7 +47,7 @@
    logger:
      default: warning
      logs:
-       custom_components.ble_led_sign: debug
+       custom_components.coolledx: debug
    ```
 2. 게시 전 로그에서 기기 MAC 주소나 민감한 텍스트 내용을 마스킹합니다.
 3. 전광판 모델명, 검색 시 표시된 이름, 블루투스 어댑터 종류(USB 동글 또는 ESPHome 프록시 보드 모델), Home Assistant 버전을 함께 기재해 주세요.

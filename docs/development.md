@@ -2,12 +2,12 @@
 
 [English README](../README.md) · [한국어 README](../README.ko.md) · [Adoption Checklist](../ADOPTION_CHECKLIST.md)
 
-This integration is distributed as a HACS custom integration via `custom_components/ble_led_sign/`. It conforms to Home Assistant Core component structure, config entry lifecycles, and public APIs.
+This integration is distributed as a HACS custom integration via `custom_components/coolledx/`. It conforms to Home Assistant Core component structure, config entry lifecycles, and public APIs.
 
 ## Architecture and Test Boundaries
 
-- **Implementation**: Located under `custom_components/ble_led_sign/`, containing driver abstraction (`drivers/coolled`, `drivers/ipixel_color`), config flow, coordinator, entities (`light`, `number`, `select`, `switch`, `button`, `text`, `image`), and the declarative `renderer.py` module.
-- **Tests**: Located in `tests/components/ble_led_sign/`, with common fixtures in `tests/conftest.py` (`auto_enable_custom_integrations`).
+- **Implementation**: Located under `custom_components/coolledx/`, containing driver abstraction (`drivers/coolled`, `drivers/ipixel_color`), config flow, coordinator, entities (`light`, `number`, `select`, `switch`, `button`, `text`, `image`), and the declarative `renderer.py` module.
+- **Tests**: Located in `tests/components/coolledx/`, with common fixtures in `tests/conftest.py` (`auto_enable_custom_integrations`).
 - **Real HA Fixtures**: Tests run against real Home Assistant core fixtures via `pytest-homeassistant-custom-component` (`hass`, `MockConfigEntry`), testing the component loader, entry setup/teardown, platform forward/unload, entity registry, device registry, and services.
 - **Mock Boundary**: Only external Bluetooth hardware/GATT transport boundaries are mocked (`BleakTransport`). Driver protocol encoders, frame parsers, bitmap generators, `imagespec` layout rendering, and Home Assistant integration logic remain entirely real.
 
@@ -28,7 +28,7 @@ The historical minimum support baseline (`2025.1.0`) is preserved and separated 
 uv venv .venv --python 3.14
 source .venv/bin/activate
 uv pip install -r requirements_test.txt -r requirements_lint.txt "imagespec[datamatrix]>=1.1.0"
-pytest tests/components/ble_led_sign/ -v
+pytest tests/components/coolledx/ -v
 uv pip check
 ```
 
@@ -38,7 +38,7 @@ uv pip check
 uv venv .venv-min --python 3.13
 source .venv-min/bin/activate
 uv pip install --prerelease=allow -r requirements_test_min.txt -r requirements_lint.txt "imagespec[datamatrix]==1.1.0"
-pytest tests/components/ble_led_sign/ -v
+pytest tests/components/coolledx/ -v
 uv pip check
 ```
 

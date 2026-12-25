@@ -8,7 +8,7 @@
 
 ## 이 통합에서 payload 사용
 
-개발자 도구 → 작업 또는 자동화에서 `ble_led_sign.write`를 호출합니다. `target.entity_id` 또는 기기 ID로 전광판을 선택하고 `data.payload`에 그리기 요소 목록을 넣습니다. Home Assistant가 템플릿을 준비한 뒤 통합에서 설치된 imagespec으로 그립니다. 기존 기기별 설명은 [사용자 가이드](ko/user-guide.md)에 유지합니다.
+개발자 도구 → 작업 또는 자동화에서 `coolledx.write`를 호출합니다. `target.entity_id` 또는 기기 ID로 전광판을 선택하고 `data.payload`에 그리기 요소 목록을 넣습니다. Home Assistant가 템플릿을 준비한 뒤 통합에서 설치된 imagespec으로 그립니다. 기존 기기별 설명은 [사용자 가이드](ko/user-guide.md)에 유지합니다.
 
 ## 최소 동작 예제
 

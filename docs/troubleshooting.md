@@ -35,7 +35,7 @@ Notification setup/MTU negotiation is bounded at 15 seconds. Each GATT write is 
 
 Use Home Assistant image entities to inspect rendered content:
 
-- `image.<device>_render_preview`: Displays the generated image when `dry_run: true` is used in `ble_led_sign.write`. Use this to test and inspect complex layouts before sending them over the air.
+- `image.<device>_render_preview`: Displays the generated image when `dry_run: true` is used in `coolledx.write`. Use this to test and inspect complex layouts before sending them over the air.
 - `image.<device>_last_sent_display`: Displays the last successfully transmitted bitmap to confirm what is currently on the sign.
 
 ## If the problem persists
@@ -47,7 +47,7 @@ When reporting an issue on [GitHub Issues](https://github.com/eigger/hass-ble-le
    logger:
      default: warning
      logs:
-       custom_components.ble_led_sign: debug
+       custom_components.coolledx: debug
    ```
 2. Redact private information such as device MAC addresses or sensitive text payloads before posting logs.
 3. Include your sign model, advertising name, adapter type (USB dongle vs. ESPHome proxy board), and Home Assistant version.

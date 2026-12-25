@@ -16,7 +16,7 @@ CoolLED, iLed, iPixel Color Bluetooth 매트릭스 LED 전광판의 스크롤 �
 <!-- hass-standards:badges:end -->
 <!-- hass-standards:header:end -->
 
-![LED Sign](custom_components/ble_led_sign/brand/logo.png)
+![LED Sign](custom_components/coolledx/brand/logo.png)
 
 ## 지원 기기
 
@@ -50,12 +50,12 @@ CoolLED, iLed, iPixel Color Bluetooth 매트릭스 LED 전광판의 스크롤 �
 
 ## 빠른 시작
 
-`ble_led_sign.write` 액션을 사용하여 전광판에 날씨 아이콘과 텍스트를 출력할 수 있습니다:
+`coolledx.write` 액션을 사용하여 전광판에 날씨 아이콘과 텍스트를 출력할 수 있습니다:
 
 ```yaml
-action: ble_led_sign.write
+action: coolledx.write
 target:
-  entity_id: light.ble_led_sign_display_power  # 또는 device_id: <기기_ID>
+  entity_id: light.coolledx_display_power  # 또는 device_id: <기기_ID>
 data:
   payload:
     - type: text
@@ -80,7 +80,7 @@ data:
 | --- | --- |
 | `list_signs` | 로드된 전광판 목록: 이름, `device_id`, 주소, 드라이버, 영역, 블루투스 범위 내 여부, 캔버스 가로 x 세로, 색상 모드와 팔레트, `text` 동작 방식, 마지막 전원/밝기, 마지막 오류. |
 | `get_payload_guide` | 에이전트가 쓸 수 있는 `imagespec` 요소, 작은 LED 매트릭스용 조언(픽셀 폰트, 색상), 사용 가능한 폰트. |
-| `show_on_sign` | `payload`(전광판 해상도와 팔레트로 렌더링, `ble_led_sign.write`와 동일) 또는 짧은 `text`(`ble_led_sign.send_text`와 동일)를 표시합니다. `dry_run`은 렌더링만 하고 확대한 PNG 미리보기를 돌려줍니다. |
+| `show_on_sign` | `payload`(전광판 해상도와 팔레트로 렌더링, `coolledx.write`와 동일) 또는 짧은 `text`(`coolledx.send_text`와 동일)를 표시합니다. `dry_run`은 렌더링만 하고 확대한 PNG 미리보기를 돌려줍니다. |
 
 알아둘 점:
 

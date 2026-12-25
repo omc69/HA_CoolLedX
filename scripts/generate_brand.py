@@ -1,4 +1,4 @@
-"""Generate Home Assistant brand images for BLE LED Sign.
+"""Generate Home Assistant brand images for CoolLedX.
 
 The artwork is an original geometric brand mark on a dark navy rounded square:
 a centered cyan-bezeled LED matrix sign displaying glowing pixel-matrix
@@ -15,7 +15,7 @@ from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageFont
 
-BRAND = Path(__file__).resolve().parents[1] / "custom_components/ble_led_sign/brand"
+BRAND = Path(__file__).resolve().parents[1] / "custom_components/coolledx/brand"
 SIZE = 512
 SCALE = 4
 NAVY = "#1b2a41"

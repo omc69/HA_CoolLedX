@@ -6,7 +6,7 @@ This integration provides unified Home Assistant control for Bluetooth Low Energ
 
 ## Architecture and Supported Hardware
 
-The integration uses a modular driver architecture where each hardware family lives under `custom_components/ble_led_sign/drivers/` and exposes a consistent set of entities and actions.
+The integration uses a modular driver architecture where each hardware family lives under `custom_components/coolledx/drivers/` and exposes a consistent set of entities and actions.
 
 ### Driver Families
 
@@ -64,7 +64,7 @@ Configure via **Settings → Devices & Services → BLE LED Sign → Configure**
 
 ## Declarative Rendering with `imagespec`
 
-The `ble_led_sign.write` action renders layouts using [imagespec](https://github.com/eigger/imagespec) — an expressive declarative YAML syntax.
+The `coolledx.write` action renders layouts using [imagespec](https://github.com/eigger/imagespec) — an expressive declarative YAML syntax.
 
 ### Key Characteristics
 
@@ -80,14 +80,14 @@ The `ble_led_sign.write` action renders layouts using [imagespec](https://github
 ## Service Reference
 
 > [!TIP]
-> **Targeting Options**: In line with Home Assistant standards and UI picker requirements, services target entities by default (e.g. `entity_id: light.ble_led_sign_display_power`), or areas/floors/labels. For backward compatibility with existing automations, `device_id` remains fully supported in YAML and script actions.
+> **Targeting Options**: In line with Home Assistant standards and UI picker requirements, services target entities by default (e.g. `entity_id: light.coolledx_display_power`), or areas/floors/labels. For backward compatibility with existing automations, `device_id` remains fully supported in YAML and script actions.
 
-### `ble_led_sign.write`
+### `coolledx.write`
 
 Render declarative layout elements and send the bitmap to the sign.
 
 ```yaml
-action: ble_led_sign.write
+action: coolledx.write
 target:
   device_id: <your_device_id>
 data:
@@ -117,12 +117,12 @@ data:
 
 > **Admin only:** `send_text`, `send_image`, `send_animation` and `send_jt` read local files (`font`, `image_path`, `jt_path`), so they can only be called by administrator users. Automations run without a user context and are not affected; scripts or dashboard actions started by a non-admin user are rejected.
 
-### `ble_led_sign.send_text`
+### `coolledx.send_text`
 
 Send simple scrolling or static text.
 
 ```yaml
-action: ble_led_sign.send_text
+action: coolledx.send_text
 target:
   device_id: <your_device_id>
 data:
@@ -130,12 +130,12 @@ data:
   color: "00FF00"
 ```
 
-### `ble_led_sign.send_image`
+### `coolledx.send_image`
 
 Send a local image file (PNG/JPEG) directly.
 
 ```yaml
-action: ble_led_sign.send_image
+action: coolledx.send_image
 target:
   device_id: <your_device_id>
 data:
@@ -143,12 +143,12 @@ data:
   threshold: 128
 ```
 
-### `ble_led_sign.send_animation`
+### `coolledx.send_animation`
 
 Send an animated GIF to the display.
 
 ```yaml
-action: ble_led_sign.send_animation
+action: coolledx.send_animation
 target:
   device_id: <your_device_id>
 data:
@@ -156,12 +156,12 @@ data:
   speed_ms: 100
 ```
 
-### `ble_led_sign.send_command`
+### `coolledx.send_command`
 
 Send driver-specific control commands (e.g. iPixel clock, scoreboard, DIY mode).
 
 ```yaml
-action: ble_led_sign.send_command
+action: coolledx.send_command
 target:
   device_id: <your_device_id>
 data:

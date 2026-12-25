@@ -1,7 +1,7 @@
 {
-  "name": "BLE LED Sign",
+  "name": "CoolLedX",
   "render_readme": true,
   "homeassistant": "2025.1.0",
   "zip_release": true,
-  "filename": "ble_led_sign.zip"
+  "filename": "coolledx.zip"
 }

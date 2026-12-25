@@ -4,9 +4,9 @@
     "tag": "v1.3.3",
     "resolved_sha": "39463345df66063305065891c32b184c41cfadc4"
   },
-  "repository": "eigger/hass-ble-led-sign",
+  "repository": "omc69/HA_CoolLedX",
   "default_branch": "master",
-  "domain": "ble_led_sign",
+  "domain": "coolledx",
   "hacs": "default",
   "release": true,
   "readmes": [
@@ -27,7 +27,7 @@
     "source": "README Supported devices and production drivers support CoolLED/iLed/iPixel matrix LED displays for visual text and image media. The official Core taxonomy snapshot ec18d8b25d1ee39aa8b85a72a170e42bee33228c provides media_entertainment as the actual display product purpose; these are not general lighting bulbs."
   },
   "readme": {
-    "title": "BLE LED Sign for Home Assistant",
+    "title": "CoolLedX for Home Assistant",
     "descriptions": {
       "en": "A Home Assistant custom integration that controls CoolLED, iLed and iPixel Color Bluetooth matrix LED displays, automating scrolling text, static messages, graphics and dynamic layouts.",
       "ko": "CoolLED, iLed, iPixel Color Bluetooth 매트릭스 LED 전광판의 스크롤 텍스트·상태 메시지·그래픽·동적 레이아웃을 자동화하는 Home Assistant 커스텀 통합입니다."
@@ -75,5 +75,5 @@
     "provider": "dependabot",
     "workflow": "update_standards.yml"
   },
-  "hacs_default_evidence": "https://github.com/hacs/default/blob/master/integration includes eigger/hass-ble-led-sign; checked 2026-11-05."
+  "hacs_default_evidence": "https://github.com/hacs/default/blob/master/integration includes omc69/HA_CoolLedX; checked 2026-11-05."
 }

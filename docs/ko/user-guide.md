@@ -6,7 +6,7 @@ Home Assistant에서 블루투스 저전력(BLE) 매트릭스 LED 전광판을 �
 
 ## 아키텍처 및 지원 하드웨어
 
-드라이버 기반 아키텍처를 채택하여 다양한 LED 전광판 제품군(`custom_components/ble_led_sign/drivers/`)을 통일된 엔티티와 액션 인터페이스로 제어할 수 있습니다.
+드라이버 기반 아키텍처를 채택하여 다양한 LED 전광판 제품군(`custom_components/coolledx/drivers/`)을 통일된 엔티티와 액션 인터페이스로 제어할 수 있습니다.
 
 ### 지원 드라이버 제품군
 
@@ -64,7 +64,7 @@ LED 전광판은 하드웨어에 따라 다음과 같은 색상 형식을 지원
 
 ## `imagespec` 선언형 레이아웃 렌더링
 
-`ble_led_sign.write` 액션은 [imagespec](https://github.com/eigger/imagespec) 라이브러리를 사용하여 YAML 형식으로 화면을 구성합니다.
+`coolledx.write` 액션은 [imagespec](https://github.com/eigger/imagespec) 라이브러리를 사용하여 YAML 형식으로 화면을 구성합니다.
 
 - **해상도**: 서비스 호출 시 지정할 필요 없이 기기 프로필(예: 48 × 12)에 맞춰 캔버스 크기가 자동 설정됩니다.
 - **색상 양자화**: 전광판 팔레트에 없는 색상은 가장 가까운 지원 색상으로 자동 변환됩니다.
@@ -78,14 +78,14 @@ LED 전광판은 하드웨어에 따라 다음과 같은 색상 형식을 지원
 ## 서비스 예제
 
 > [!TIP]
-> **대상 지정 옵션**: Home Assistant 표준 및 UI 선택기 요구사항에 따라 기본적으로 엔티티(`entity_id: light.ble_led_sign_display_power`), 영역(area), 층(floor), 라벨(label)을 대상으로 지정합니다. 기존 자동화와의 하위 호환성을 위해 `device_id`도 YAML 및 스크립트에서 완벽히 지원됩니다.
+> **대상 지정 옵션**: Home Assistant 표준 및 UI 선택기 요구사항에 따라 기본적으로 엔티티(`entity_id: light.coolledx_display_power`), 영역(area), 층(floor), 라벨(label)을 대상으로 지정합니다. 기존 자동화와의 하위 호환성을 위해 `device_id`도 YAML 및 스크립트에서 완벽히 지원됩니다.
 
-### `ble_led_sign.write`
+### `coolledx.write`
 
 레이아웃 요소를 렌더링하여 전광판에 비트맵으로 전송합니다.
 
 ```yaml
-action: ble_led_sign.write
+action: coolledx.write
 target:
   device_id: <기기 ID>
 data:
@@ -113,12 +113,12 @@ data:
   dry_run: false
 ```
 
-### `ble_led_sign.send_text`
+### `coolledx.send_text`
 
 간단한 스크롤 텍스트를 전송합니다.
 
 ```yaml
-action: ble_led_sign.send_text
+action: coolledx.send_text
 target:
   device_id: <기기 ID>
 data:
@@ -126,12 +126,12 @@ data:
   color: "00FF00"
 ```
 
-### `ble_led_sign.send_image`
+### `coolledx.send_image`
 
 로컬 이미지 파일을 전광판에 바로 전송합니다.
 
 ```yaml
-action: ble_led_sign.send_image
+action: coolledx.send_image
 target:
   device_id: <기기 ID>
 data:
@@ -139,12 +139,12 @@ data:
   threshold: 128
 ```
 
-### `ble_led_sign.send_animation`
+### `coolledx.send_animation`
 
 애니메이션 GIF 파일을 전광판에 전송합니다.
 
 ```yaml
-action: ble_led_sign.send_animation
+action: coolledx.send_animation
 target:
   device_id: <기기 ID>
 data:

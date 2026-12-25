@@ -16,7 +16,7 @@ A Home Assistant custom integration that controls CoolLED, iLed and iPixel Color
 <!-- hass-standards:badges:end -->
 <!-- hass-standards:header:end -->
 
-![LED Sign](custom_components/ble_led_sign/brand/logo.png)
+![LED Sign](custom_components/coolledx/brand/logo.png)
 
 ## Supported devices
 
@@ -50,7 +50,7 @@ Use **Configure** to change [Device Password, Retry Count and Packet Delay](docs
 
 ## Quick start
 
-Send a custom text message and icon using the `ble_led_sign.write` action:
+Send a custom text message and icon using the `coolledx.write` action:
 
 ## Recent Changes
 
@@ -62,12 +62,12 @@ Send a custom text message and icon using the `ble_led_sign.write` action:
 - Fixes: character duplication, horizontal tearing at mid-matrix, missing lower pixels, and truncated `render_preview` images.
 - Backward compatible: 8-row and 12-row panels continue to work unchanged.
 
-Send a custom text message and icon using the `ble_led_sign.write` action:
+Send a custom text message and icon using the `coolledx.write` action:
 
 ```yaml
-action: ble_led_sign.write
+action: coolledx.write
 target:
-  entity_id: light.ble_led_sign_display_power  # or device_id: <your_device_id>
+  entity_id: light.coolledx_display_power  # or device_id: <your_device_id>
 data:
   payload:
     - type: text
@@ -92,7 +92,7 @@ The integration offers an LLM API called **BLE LED Sign** to Assist and to the H
 | --- | --- |
 | `list_signs` | The loaded signs: name, `device_id`, address, driver, area, whether the sign is in Bluetooth range, canvas width x height, color mode and palette, how `text` behaves, last power and brightness, last error. |
 | `get_payload_guide` | The `imagespec` elements an agent may use, advice for tiny LED matrices (pixel fonts, colors) and the fonts available. |
-| `show_on_sign` | Show a `payload` (drawing elements, rendered at the sign's resolution and palette like `ble_led_sign.write`) or a short `text` (like `ble_led_sign.send_text`) on a sign. `dry_run` only renders and returns a scaled-up PNG preview. |
+| `show_on_sign` | Show a `payload` (drawing elements, rendered at the sign's resolution and palette like `coolledx.write`) or a short `text` (like `coolledx.send_text`) on a sign. `dry_run` only renders and returns a scaled-up PNG preview. |
 
 Things to know:
 

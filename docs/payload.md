@@ -8,7 +8,7 @@ Read the [imagespec payload guide](https://github.com/eigger/imagespec/blob/main
 
 ## Using payloads in this integration
 
-Call `ble_led_sign.write` from Developer Tools → Actions or an automation. Select the sign with `target.entity_id` or its device ID and provide the drawing list in `data.payload`. Home Assistant prepares templates before the integration uses the installed imagespec renderer. Existing device-specific examples remain in the [user guide](user-guide.md).
+Call `coolledx.write` from Developer Tools → Actions or an automation. Select the sign with `target.entity_id` or its device ID and provide the drawing list in `data.payload`. Home Assistant prepares templates before the integration uses the installed imagespec renderer. Existing device-specific examples remain in the [user guide](user-guide.md).
 
 ## Minimal working example
 
