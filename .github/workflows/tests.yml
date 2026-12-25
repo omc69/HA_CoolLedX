@@ -1,0 +1,35 @@
+name: Tests
+'on':
+  push:
+    branches:
+    - master
+  pull_request: null
+  workflow_dispatch: null
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  current:
+    uses: eigger/hass-repo-standards/.github/workflows/python-tests.yml@v1.3.3 # reviewed standards commit
+    with:
+      domain: ble_led_sign
+      python-versions: '["3.14"]'
+      lint-python-version: '3.14'
+      requirements: requirements_test.txt
+      test-profile: ha
+      ha-components: 'bluetooth recorder image light number select switch button text sensor binary_sensor'
+      dependency-modes: '["current", "minimum"]'
+      minimum-packages: '["imagespec", "blesession"]'
+  minimum-ha:
+    uses: eigger/hass-repo-standards/.github/workflows/python-tests.yml@v1.3.3 # reviewed standards commit
+    with:
+      domain: ble_led_sign
+      python-versions: '["3.13"]'
+      requirements: requirements_test_min.txt
+      expected-ha-version: '2025.1.0'
+      test-profile: ha
+      ha-components: 'bluetooth recorder image light number select switch button text sensor binary_sensor'
+      dependency-modes: '["current", "minimum"]'
+      minimum-packages: '["imagespec", "blesession"]'

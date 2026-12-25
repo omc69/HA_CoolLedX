@@ -1,0 +1,79 @@
+{
+  "standards": {
+    "kind": "release",
+    "tag": "v1.3.3",
+    "resolved_sha": "39463345df66063305065891c32b184c41cfadc4"
+  },
+  "repository": "eigger/hass-ble-led-sign",
+  "default_branch": "master",
+  "domain": "ble_led_sign",
+  "hacs": "default",
+  "release": true,
+  "readmes": [
+    "README.md",
+    "README.ko.md"
+  ],
+  "tests_workflow": "tests.yml",
+  "validate_workflow": "validate.yml",
+  "installation_links": {
+    "README.md": "#installation",
+    "README.ko.md": "#설치"
+  },
+  "categories_review": {
+    "value": [
+      "media_entertainment"
+    ],
+    "integration_type": null,
+    "source": "README Supported devices and production drivers support CoolLED/iLed/iPixel matrix LED displays for visual text and image media. The official Core taxonomy snapshot ec18d8b25d1ee39aa8b85a72a170e42bee33228c provides media_entertainment as the actual display product purpose; these are not general lighting bulbs."
+  },
+  "readme": {
+    "title": "BLE LED Sign for Home Assistant",
+    "descriptions": {
+      "en": "A Home Assistant custom integration that controls CoolLED, iLed and iPixel Color Bluetooth matrix LED displays, automating scrolling text, static messages, graphics and dynamic layouts.",
+      "ko": "CoolLED, iLed, iPixel Color Bluetooth 매트릭스 LED 전광판의 스크롤 텍스트·상태 메시지·그래픽·동적 레이아웃을 자동화하는 Home Assistant 커스텀 통합입니다."
+    },
+    "issues": true,
+    "discussions": true,
+    "license_name": "MIT License",
+    "related_projects": []
+  },
+  "payload": {
+    "examples": [
+      {
+        "path": "examples/payload/minimal.yaml",
+        "payload_path": [
+          "data",
+          "payload"
+        ],
+        "expected_size": [
+          48,
+          12
+        ],
+        "expected_palette": [
+          "#000000",
+          "#ffffff"
+        ]
+      },
+      {
+        "path": "examples/payload/template.yaml",
+        "payload_path": [
+          "data",
+          "payload"
+        ],
+        "expected_size": [
+          48,
+          12
+        ],
+        "expected_palette": [
+          "#000000",
+          "#ffffff"
+        ]
+      }
+    ]
+  },
+  "standards_update": {
+    "provider": "dependabot",
+    "workflow": "update_standards.yml"
+  },
+  "hacs_default_evidence": "https://github.com/hacs/default/blob/master/integration includes eigger/hass-ble-led-sign; checked 2026-11-05."
+}
