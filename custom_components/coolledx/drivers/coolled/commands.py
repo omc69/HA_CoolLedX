@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+from ...const import BRIGHTNESS_OFFSET
 from .protocol import build_frame
 
 
@@ -10,9 +11,22 @@ def cmd_switch(on: bool) -> bytes:
     return build_frame([0x09, 0x01 if on else 0x00])
 
 
+def wire_brightness(level: int, rows: int) -> int:
+    """Map an HA brightness (0-255) to the byte the sign expects.
+
+    The CoolLED app adds 10 only for the 12-row 1248 panels; 16-row panels
+    (CoolLEDX 16x32/64/96) take the raw value. The result is clamped instead of
+    wrapped: 250 + 10 must not become 4, which is nearly dark.
+    """
+    level = max(0, min(255, int(level)))
+    if rows <= 12:
+        level = min(255, level + BRIGHTNESS_OFFSET)
+    return level
+
+
 def cmd_brightness(level: int) -> bytes:
-    """Set brightness (CoolLED 1248 expects the value offset by 10)."""
-    return build_frame([0x08, level & 0xFF])
+    """Set brightness; `level` is the wire byte (see `wire_brightness`)."""
+    return build_frame([0x08, max(0, min(255, int(level)))])
 
 
 def cmd_speed(speed: int) -> bytes:

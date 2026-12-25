@@ -12,7 +12,6 @@ from PIL import Image
 
 from ...ble import AuthenticationRejected, request_mtu_once, run_protocol
 from ...const import (
-    BRIGHTNESS_OFFSET,
     DEFAULT_SPLIT_WRITE,
     MAX_PACKET_RETRIES,
     MTU_SIZE,
@@ -31,6 +30,7 @@ from .commands import (
     cmd_password_check,
     cmd_speed,
     cmd_switch,
+    wire_brightness,
 )
 from .protocol import parse_response
 from .text import (
@@ -222,8 +222,9 @@ async def send_command(
         elif command == "turn_off":
             await client.turn_off()
         elif command == "brightness":
-            # CoolLED 1248 expects the HA brightness (0-255) offset by 10.
-            await client.set_brightness(int(value or 0) + BRIGHTNESS_OFFSET)
+            await client.set_brightness(
+                wire_brightness(int(value or 0), device.rows)
+            )
         elif command == "speed":
             await client.set_speed(int(value or 0))
         elif command == "mode":
