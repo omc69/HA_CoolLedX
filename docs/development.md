@@ -1,6 +1,6 @@
 # Development & Real Home Assistant Testing
 
-[English README](../README.md) · [한국어 README](../README.ko.md) · [Adoption Checklist](../ADOPTION_CHECKLIST.md)
+[English README](../README.md)
 
 This integration is distributed as a HACS custom integration via `custom_components/coolledx/`. It conforms to Home Assistant Core component structure, config entry lifecycles, and public APIs.
 

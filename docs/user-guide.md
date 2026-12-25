@@ -1,6 +1,6 @@
-# BLE LED Sign User Guide
+# CoolLedX User Guide
 
-[English README](../README.md) · [한국어 README](../README.ko.md) · [Troubleshooting](troubleshooting.md)
+[English README](../README.md) · [Troubleshooting](troubleshooting.md)
 
 This integration provides unified Home Assistant control for Bluetooth Low Energy (BLE) matrix LED signs.
 
@@ -51,7 +51,7 @@ Entities are registered based on what the detected device driver supports:
 
 ## Configuration Options
 
-Configure via **Settings → Devices & Services → BLE LED Sign → Configure**:
+Configure via **Settings → Devices & Services → CoolLedX → Configure**:
 
 | Option | Default | Range | Description |
 |--------|---------|-------|-------------|

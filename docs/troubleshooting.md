@@ -1,6 +1,6 @@
-# BLE LED Sign Troubleshooting
+# CoolLedX Troubleshooting
 
-[English README](../README.md) · [한국어](troubleshooting.ko.md) · [User Guide](user-guide.md)
+[English README](../README.md) · [User Guide](user-guide.md)
 
 ## Common troubleshooting
 
@@ -40,7 +40,7 @@ Use Home Assistant image entities to inspect rendered content:
 
 ## If the problem persists
 
-When reporting an issue on [GitHub Issues](https://github.com/eigger/hass-ble-led-sign/issues):
+When reporting an issue on [GitHub Issues](https://github.com/omc69/HA_CoolLedX/issues):
 
 1. Enable debug logging in `configuration.yaml`:
    ```yaml

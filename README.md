@@ -1,135 +1,120 @@
-<!-- hass-standards:header:start -->
-# BLE LED Sign for Home Assistant
+# HA_CoolLedX
 
-A Home Assistant custom integration that controls CoolLED, iLed and iPixel Color Bluetooth matrix LED displays, automating scrolling text, static messages, graphics and dynamic layouts.
+A Home Assistant custom integration for CoolLED, CoolLEDX, iLed and iPixel Color Bluetooth matrix LED signs: scrolling text, static messages, graphics, animations and ready-made presets.
 
-**English** | [한국어](README.ko.md)
-
-<!-- hass-standards:badges:start -->
-[![Release](https://img.shields.io/github/v/release/eigger/hass-ble-led-sign?style=flat)](https://github.com/eigger/hass-ble-led-sign/releases)
-[![HACS Default](https://img.shields.io/badge/HACS-Default-41BDF5?style=flat)](#installation)
+[![Release](https://img.shields.io/github/v/release/omc69/HA_CoolLedX?style=flat)](https://github.com/omc69/HA_CoolLedX/releases)
 [![Home Assistant minimum](https://img.shields.io/badge/HA-%E2%89%A5%202025.1.0-41BDF5?style=flat)](hacs.json)
-[![Tests](https://img.shields.io/github/actions/workflow/status/eigger/hass-ble-led-sign/tests.yml?branch=master&style=flat&label=Tests)](https://github.com/eigger/hass-ble-led-sign/actions/workflows/tests.yml)
-[![Validate](https://img.shields.io/github/actions/workflow/status/eigger/hass-ble-led-sign/validate.yml?branch=master&style=flat&label=Validate)](https://github.com/eigger/hass-ble-led-sign/actions/workflows/validate.yml)
-[![License](https://img.shields.io/github/license/eigger/hass-ble-led-sign?style=flat)](LICENSE)
-[![Downloads](https://img.shields.io/github/downloads/eigger/hass-ble-led-sign/latest/total?style=flat&color=41BDF5&label=Downloads)](https://github.com/eigger/hass-ble-led-sign/releases)
-<!-- hass-standards:badges:end -->
-<!-- hass-standards:header:end -->
+[![Tests](https://img.shields.io/github/actions/workflow/status/omc69/HA_CoolLedX/tests.yml?branch=master&style=flat&label=Tests)](https://github.com/omc69/HA_CoolLedX/actions/workflows/tests.yml)
+[![License](https://img.shields.io/github/license/omc69/HA_CoolLedX?style=flat)](LICENSE)
 
 ![LED Sign](custom_components/coolledx/brand/logo.png)
 
+## Origin
+
+HA_CoolLedX is based on [eigger/hass-ble-led-sign](https://github.com/eigger/hass-ble-led-sign) (MIT) and includes the 16-row matrix work from [desafarik/hass-ble-led-sign](https://github.com/desafarik/hass-ble-led-sign). It uses its own domain, `coolledx`, so it can be installed next to the upstream integration.
+
+What it adds on top of upstream 3.0.0:
+
+- **16-row CoolLED/CoolLEDX panels** (16×32, 16×64, 16×96) with the 8+8 bit layout, RGB text and NotoSans (Latin and Cyrillic), from the desafarik branch.
+- **Correct brightness on 16-row panels.** The +10 offset is only what the CoolLED app sends to 12-row 1248 panels; on 16-row panels it made HA brightness 246–255 wrap to nearly dark. Values are now clamped on every panel.
+- **Correct colors in animations on color panels.** The sign reads animation data grouped by plane (all red planes, then all green, then all blue), the layout of the CoolLED app's own animations.
+- **Unanswered transfer packets are sent again** (up to 3 times, like the app) instead of failing the whole transfer.
+- **`send_text` animation options** (`animation`, `speed`, `rainbow`, `bg_color`) reach the sign again.
+- **New `coolledx.send_preset` action** with blink and scroll presets.
+
 ## Supported devices
 
-| Device family | Driver | Bluetooth Match | Highlights |
+| Device family | Driver | Bluetooth match | Highlights |
 |---------------|--------|-----------------|------------|
-| **CoolLED / iLed** | `coolled` | `CoolLED*`, `iLed*`, UUID `0xFFF0` | Full matrix control, 7-color / full RGB, animations, speed & brightness |
+| **CoolLED / CoolLEDX / iLed** | `coolled` | `CoolLED*`, `iLed*`, UUID `0xFFF0` | Full matrix control, 12- and 16-row panels, 7-color / full RGB, animations, speed and brightness |
 | **iPixel Color** | `ipixel_color` | `LED_BLE*`, UUID `0x00FA`, `0xAE00` | Real-time text, images, animations, clock/scoreboard control frames |
+
+Tested by the maintainer on a CoolLEDX 16×96 (7 colors) through an ESPHome Bluetooth proxy.
 
 ## Requirements
 
 - **Home Assistant:** 2025.1.0 or later.
-- **Bluetooth:** A local Bluetooth adapter or an ESPHome Bluetooth proxy with `active: true` configured.
-- **Device:** A supported sign from [Supported devices](#supported-devices).
+- **Bluetooth:** a local Bluetooth adapter or an ESPHome Bluetooth proxy with `active: true`.
+- **Device:** a sign from [Supported devices](#supported-devices).
 
 ## Installation
 
-<!-- hass-standards:installation:start -->
-[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=eigger&repository=hass-ble-led-sign)
-<!-- hass-standards:installation:end -->
+[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=omc69&repository=HA_CoolLedX&category=integration)
 
-1. Click the badge above to open the repository in Marketplace.
-2. If you need to add it yourself, go to **Settings → Marketplace → Add from link** and enter <https://github.com/eigger/hass-ble-led-sign>. Connect GitHub if prompted.
-3. Select **Install**. Restart Home Assistant if prompted, then continue to [Configuration](#configuration).
+1. Click the badge, or add <https://github.com/omc69/HA_CoolLedX> as a custom repository (type *Integration*) in HACS / Marketplace.
+2. Select **Install** and restart Home Assistant.
+3. Continue with [Configuration](#configuration).
+
+Close the vendor app (CoolLED1248, iPixel Color) first: the sign accepts one connection at a time.
 
 ## Configuration
 
-1. Under **Settings → Devices & services**, choose **Add integration → BLE LED Sign**, or configure it when discovered.
-2. Select your sign from the list.
+1. Under **Settings → Devices & services**, choose **Add integration → CoolLedX**, or accept the discovered sign.
+2. Check that the detected size matches your panel (for example `16x96`). Right after a Home Assistant restart the advertisement may not carry the size yet and a 12×48 default appears; wait a minute or add the sign manually.
 
-Use **Configure** to change [Device Password, Retry Count and Packet Delay](docs/user-guide.md#configuration-options) at any time.
+Use **Configure** to change the device password (default `000000`), retry count and packet delay. With an ESPHome proxy a packet delay of **50 ms** has proven reliable for animations; 15 ms dropped packets.
 
 ## Quick start
 
-Send a custom text message and icon using the `coolledx.write` action:
-
-## Recent Changes
-
-### v2.4.5 — 16-row matrix support for CoolLED (2025-11-28)
-- **Fixed rendering on 64×16 and other 16-row CoolLED matrices** (e.g. CoolLEDX with JT_HW296.03 / ST17H66B controllers).
-- The driver now automatically detects matrix height and uses the correct bit-packing layout:
-  - **≤12 rows**: 8+4 layout (upper byte rows 0–7, lower 4 bits for rows 8–11) — legacy behavior preserved.
-  - **13–16 rows**: 8+8 layout (upper byte rows 0–7, lower byte rows 8–15) — full height now rendered.
-- Fixes: character duplication, horizontal tearing at mid-matrix, missing lower pixels, and truncated `render_preview` images.
-- Backward compatible: 8-row and 12-row panels continue to work unchanged.
-
-Send a custom text message and icon using the `coolledx.write` action:
+Text and an icon with `coolledx.write` (rendered at the sign's resolution; the sign keeps its current display mode):
 
 ```yaml
 action: coolledx.write
 target:
-  entity_id: light.coolledx_display_power  # or device_id: <your_device_id>
+  entity_id: light.coolledx_display_power
 data:
   payload:
     - type: text
       value: "Hello HA"
       x: 2
-      y: 1
+      y: 3
       size: 10
       color: cyan
-    - type: icon
-      value: "weather-sunny"
-      x: 36
-      y: 1
-      size: 10
-      color: yellow
 ```
+
+### Presets
+
+```yaml
+action: coolledx.send_preset
+target:
+  entity_id: light.coolledx_display_power
+data:
+  preset: scroll_alarm   # blink_red, blink_green, blink_blue, blink_yellow,
+                         # blink_magenta, blink_cyan, blink_white,
+                         # scroll_alarm, scroll_sos
+  mode: down             # scroll presets only: static, left (default), right,
+                         # up, down, snowflake, picture, laser
+  color: red             # scroll presets only
+  speed_ms: 500          # blink presets only
+```
+
+Display modes as seen on a CoolLEDX 16×96: `snowflake` builds the text from falling pixels, `picture` from two bars moving out from the middle, `laser` from left to right.
+
+### Animations and JT files
+
+- `coolledx.send_animation` sends a GIF/APNG (up to 60 frames). Transfer time grows with the frame count: about 2.7 s per frame on a 16×96 color panel at 50 ms packet delay.
+- `coolledx.send_jt` sends a CoolLED JT program file (`aniData` or `graffitiData`) byte for byte.
 
 ## AI agents / MCP
 
-The integration offers an LLM API called **BLE LED Sign** to Assist and to the Home Assistant [MCP Server](https://www.home-assistant.io/integrations/mcp_server/), so an AI agent can see your signs and show something on them. It needs a Home Assistant release with the `llm` helper (the conversation integration); on releases without it the integration works as before and the tools are simply not offered. Enable the API in your Assist assistant's settings, or in the MCP Server's **Control** options.
-
-| Tool | What it does |
-| --- | --- |
-| `list_signs` | The loaded signs: name, `device_id`, address, driver, area, whether the sign is in Bluetooth range, canvas width x height, color mode and palette, how `text` behaves, last power and brightness, last error. |
-| `get_payload_guide` | The `imagespec` elements an agent may use, advice for tiny LED matrices (pixel fonts, colors) and the fonts available. |
-| `show_on_sign` | Show a `payload` (drawing elements, rendered at the sign's resolution and palette like `coolledx.write`) or a short `text` (like `coolledx.send_text`) on a sign. `dry_run` only renders and returns a scaled-up PNG preview. |
-
-Things to know:
-
-- **Administrators only.** The tools check the caller themselves, because the shared MCP endpoint is open to every user.
-- **Replaces, never consumes.** Showing something replaces what the sign shows; a sign keeps no history. Each sign accepts one write per 10 seconds (and one dry run per 3 seconds).
-- **Untrusted by design.** A payload an agent writes is rendered in a resource-limited child process: no local files, only public `https://` images or `data:` URLs, no `plot` (recorder history), bounded sizes. `text` takes at most 80 characters, a `color`, and on iPixel Color signs `speed` and `effect`.
-- **Nothing configures the sign.** Brightness, power, modes, `send_command`, `set_music`, `set_icon`, animations, JT files and image paths are not offered; use the normal actions or your automations for those.
+The integration offers an LLM API called **CoolLedX** to Assist and to the Home Assistant [MCP Server](https://www.home-assistant.io/integrations/mcp_server/) (from upstream 3.0.0). Tools: `list_signs`, `get_payload_guide`, `show_on_sign`. Administrators only; agent payloads are rendered in a sandbox and cannot configure the sign. Details in the [user guide](docs/user-guide.md).
 
 ## Important limitations
 
-- **One connection at a time.** Close or disconnect vendor apps such as CoolLED1248 or iPixel Color before connecting from Home Assistant.
-- **Packet loss.** BLE MTU limits and radio interference can cause failed writes for large images or animations. Increase **Retry Count** or **Packet Delay** if writes fail.
-
-### Uninstall
-
-Open the repository in Marketplace, then choose **⋮ → Uninstall**. Follow the prompts to remove any existing setup and restart Home Assistant if prompted.
+- **One connection at a time.** Close vendor apps before connecting from Home Assistant.
+- **Packet loss.** Large images and animations need a stable link; raise **Packet Delay** or **Retry Count** if transfers fail.
 
 ## Documentation
 
-- [User guide](docs/user-guide.md) — device profiles, color capabilities, entities, actions, animations and `imagespec` layouts.
-- [Troubleshooting](docs/troubleshooting.md): Connection debugging, proxy setup, and diagnostic entities.
-- [Development & Testing](docs/development.md): Development environment setup, test suite execution, and standards compliance.
-- [Shared Bluetooth Proxy Guide](https://github.com/eigger/blesession/blob/main/docs/bluetooth.md): Recommended ESPHome proxy hardware and configurations.
-- [Payload action examples](docs/payload.md): Runnable layouts and device output settings.
+- [User guide](docs/user-guide.md): device profiles, color capabilities, entities, actions, animations and `imagespec` layouts.
+- [Troubleshooting](docs/troubleshooting.md): connection debugging, proxy setup and diagnostic entities.
+- [Development and testing](docs/development.md).
+- [Payload examples](docs/payload.md).
 
-<!-- hass-standards:support:start -->
 ## Support
 
-- [Issues](https://github.com/eigger/hass-ble-led-sign/issues): Report bugs or request features.
-- [Discussions](https://github.com/eigger/hass-ble-led-sign/discussions): Ask questions and share your experience.
-<!-- hass-standards:support:end -->
+[Issues](https://github.com/omc69/HA_CoolLedX/issues) for bugs and feature requests.
 
-<!-- hass-standards:related-projects:start -->
-<!-- hass-standards:related-projects:end -->
-
-<!-- hass-standards:license:start -->
 ## License
 
-Released under the [MIT License](LICENSE).
-<!-- hass-standards:license:end -->
+Released under the [MIT License](LICENSE). Copyright (c) 2025 eigger for the upstream code; changes in this repository are released under the same license.

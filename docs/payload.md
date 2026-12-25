@@ -1,6 +1,6 @@
 # Payloads
 
-[README](../README.md) | **English** | [한국어](payload.ko.md)
+[README](../README.md)
 
 ## Common payload guide
 
@@ -24,4 +24,4 @@ Drawing elements, fonts and recorder history are provided through the integratio
 
 ## Troubleshooting
 
-Check the [existing troubleshooting guide](troubleshooting.md), display dimensions, available fonts and the selected entity. Report problems through [Issues](https://github.com/eigger/hass-ble-led-sign/issues).
+Check the [existing troubleshooting guide](troubleshooting.md), display dimensions, available fonts and the selected entity. Report problems through [Issues](https://github.com/omc69/HA_CoolLedX/issues).
