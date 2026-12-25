@@ -21,6 +21,7 @@ What it adds on top of upstream 3.0.0:
 - **Unanswered transfer packets are sent again** (up to 3 times, like the app) instead of failing the whole transfer.
 - **`send_text` animation options** (`animation`, `speed`, `rainbow`, `bg_color`) reach the sign again.
 - **New `coolledx.send_preset` action** with blink and scroll presets.
+- **New `coolledx.send_motif` action** with 360 bundled motifs for 16x96 color panels: 62 still images, 147 animations and 151 emojis ([catalog](docs/motifs.md)).
 
 ## Supported devices
 
@@ -89,6 +90,22 @@ data:
 ```
 
 Display modes as seen on a CoolLEDX 16×96: `snowflake` builds the text from falling pixels, `picture` from two bars moving out from the middle, `laser` from left to right.
+
+### Motifs
+
+```yaml
+action: coolledx.send_motif
+target:
+  entity_id: light.coolledx_display_power
+data:
+  motif: d120      # see docs/motifs.md: s = still, d = animation, e = emoji
+  speed_ms: 200    # optional, time per frame
+  dry_run: false   # true only updates the render preview
+```
+
+Motifs are made for 16x96 CoolLED color panels and are refused on other sizes. Each one is sent byte for byte; animations take about 2.7 s per frame to transfer at 50 ms packet delay.
+
+Source: the motif data comes from the assets of the CoolLED1248 Android app (version 2.7.12) and is converted by `scripts/build_motifs.py`. The maintainer considers it free to use. Logos and names of companies and products shown in some motifs are trademarks of their owners.
 
 ### Animations and JT files
 

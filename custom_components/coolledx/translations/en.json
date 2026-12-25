@@ -185,6 +185,24 @@
           "description": "Time per frame for blink presets in milliseconds (default 500)."
         }
       }
+    },
+    "send_motif": {
+      "name": "Send Motif",
+      "description": "Send one of the bundled still images, animations or emojis (16x96 color CoolLED panels). See docs/motifs.md for the catalog.",
+      "fields": {
+        "motif": {
+          "name": "Motif",
+          "description": "Motif id: s = still image, d = animation, e = emoji."
+        },
+        "speed_ms": {
+          "name": "Frame Time",
+          "description": "Time per frame in milliseconds; empty keeps the motif's own speed."
+        },
+        "dry_run": {
+          "name": "Dry Run",
+          "description": "Only update the render preview, send nothing."
+        }
+      }
     }
   },
   "entity": {

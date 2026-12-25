@@ -303,6 +303,24 @@
           "description": "깜박임 프리셋의 프레임당 시간(밀리초, 기본값 500)."
         }
       }
+    },
+    "send_motif": {
+      "name": "모티프 보내기",
+      "description": "내장된 정지 이미지, 애니메이션 또는 이모지를 보냅니다(16x96 컬러 CoolLED 패널). 목록은 docs/motifs.md 참고.",
+      "fields": {
+        "motif": {
+          "name": "모티프",
+          "description": "모티프 ID: s = 정지 이미지, d = 애니메이션, e = 이모지."
+        },
+        "speed_ms": {
+          "name": "프레임 시간",
+          "description": "프레임당 시간(밀리초). 비워 두면 모티프 기본 속도를 사용합니다."
+        },
+        "dry_run": {
+          "name": "미리보기만",
+          "description": "렌더 미리보기만 갱신하고 전송하지 않습니다."
+        }
+      }
     }
   }
 }

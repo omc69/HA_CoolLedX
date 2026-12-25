@@ -18,6 +18,7 @@ from PIL import Image
 
 from ...ble import AuthenticationRejected, request_mtu_once, run_protocol
 from ...const import (
+    CMD_ANIMATE,
     DEFAULT_SPLIT_WRITE,
     MAX_PACKET_RETRIES,
     MTU_SIZE,
@@ -350,6 +351,29 @@ async def send_jt(
     async def _action(client: CoolledClient) -> None:
         command, payload_body, _, _ = await to_thread(parse_jt_file, jt_path)
         await client.send_payload_transfer(command, payload_body)
+
+    return await _with_client(ble_device, device, password, write_delay_ms, _action)
+
+
+async def send_animation_data(
+    ble_device: BLEDevice,
+    device: DeviceEntry,
+    password: str,
+    write_delay_ms: int,
+    pixel_data: bytes,
+    frame_count: int,
+    speed_ms: int,
+) -> bool:
+    """Send ready-encoded animation data (plane-grouped) byte for byte."""
+
+    async def _action(client: CoolledClient) -> None:
+        body = [0x00] * 24 + [
+            frame_count & 0xFF,
+            (speed_ms >> 8) & 0xFF,
+            speed_ms & 0xFF,
+            *pixel_data,
+        ]
+        await client.send_payload_transfer(CMD_ANIMATE, body)
 
     return await _with_client(ble_device, device, password, write_delay_ms, _action)
 

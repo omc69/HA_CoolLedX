@@ -21,6 +21,7 @@ SERVICE_NAMES = (
     "set_music",
     "send_command",
     "send_preset",
+    "send_motif",
 )
 
 # These read local files (image_path, jt_path, font) named by the caller, so

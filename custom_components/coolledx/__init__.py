@@ -68,6 +68,7 @@ from .drivers.coolled.text import (
     image_file_to_png_bytes,
     image_to_draw_bytes,
 )
+from .motifs import async_send_motif
 from .presets import MODE_NAMES, PRESET_NAMES, async_send_preset
 from .renderer import render_image
 from .services import (
@@ -174,6 +175,15 @@ SEND_PRESET_SCHEMA = vol.Schema(
     extra=vol.ALLOW_EXTRA,
 )
 
+SEND_MOTIF_SCHEMA = vol.Schema(
+    {
+        vol.Required("motif"): cv.string,
+        vol.Optional("speed_ms"): vol.All(vol.Coerce(int), vol.Range(50, 5000)),
+        vol.Optional("dry_run", default=False): cv.boolean,
+    },
+    extra=vol.ALLOW_EXTRA,
+)
+
 # Keep the existing extensible write API while exposing its real schema to HA.
 WRITE_SERVICE_SCHEMA = vol.Schema(
     {vol.Optional("payload"): object},
@@ -265,6 +275,15 @@ async def async_setup_entry(hass: HomeAssistant, entry: BleLedSignConfigEntry) -
     async def send_command_service(service: ServiceCall) -> None:
         await _run_for_devices(hass, service, _send_command_to_device)
 
+    async def send_motif_service(service: ServiceCall) -> None:
+        await _run_for_devices(
+            hass,
+            service,
+            lambda hass_, entry_id, call: async_send_motif(
+                hass_, entry_id, dict(call.data)
+            ),
+        )
+
     async def send_preset_service(service: ServiceCall) -> None:
         await _run_for_devices(
             hass,
@@ -286,10 +305,12 @@ async def async_setup_entry(hass: HomeAssistant, entry: BleLedSignConfigEntry) -
                 "set_music": set_music_service,
                 "send_command": send_command_service,
                 "send_preset": send_preset_service,
+                "send_motif": send_motif_service,
             }[service_name]
             schema = {
                 "write": WRITE_SERVICE_SCHEMA,
                 "send_preset": SEND_PRESET_SCHEMA,
+                "send_motif": SEND_MOTIF_SCHEMA,
             }.get(service_name)
             if service_name in ADMIN_SERVICE_NAMES:
                 async_register_admin_service(
