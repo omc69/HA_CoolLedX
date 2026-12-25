@@ -112,5 +112,6 @@ async def test_motif_select_sends_the_chosen_motif(
         {"entity_id": entity_id, "option": "d120 Eyeballs"},
         blocking=True,
     )
-    assert transport.writes
     assert hass.states.get(entity_id).state == "d120 Eyeballs"
+    await hass.async_block_till_done(wait_background_tasks=True)
+    assert transport.writes

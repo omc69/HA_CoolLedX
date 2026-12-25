@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import asyncio
 import logging
 
 from homeassistant.components.select import SelectEntity
@@ -59,17 +60,40 @@ class CoolLedMotifSelect(RestoreEntity, SelectEntity):
         self._ids = {f"{m.id} {m.name}": m.id for m in motifs.values()}
         self._attr_options = list(self._ids)
         self._attr_current_option = None
+        self._task: asyncio.Task | None = None
 
     @property
     def device_info(self) -> DeviceInfo:
         return build_device_info(self._address)
 
     async def async_select_option(self, option: str) -> None:
+        """Start the upload in the background; it can take about a minute.
+
+        Progress and errors show up in the Last operation sensor. A new
+        choice cancels an upload that is still running.
+        """
         if option not in self._ids:
             raise HomeAssistantError(f"Unknown motif: {option}")
-        await async_send_motif(self._hass, self._entry_id, {"motif": self._ids[option]})
+        if self._task is not None and not self._task.done():
+            self._task.cancel()
         self._attr_current_option = option
         self.async_write_ha_state()
+        self._task = self.hass.async_create_background_task(
+            self._upload(self._ids[option]), f"coolledx motif {self._ids[option]}"
+        )
+
+    async def _upload(self, motif_id: str) -> None:
+        try:
+            await async_send_motif(self._hass, self._entry_id, {"motif": motif_id})
+        except asyncio.CancelledError:
+            raise
+        except Exception as err:  # noqa: BLE001 - reported, not raised
+            _LOGGER.warning("Sending motif %s failed: %s", motif_id, err)
+
+    async def async_will_remove_from_hass(self) -> None:
+        if self._task is not None and not self._task.done():
+            self._task.cancel()
+        await super().async_will_remove_from_hass()
 
     async def async_added_to_hass(self) -> None:
         await super().async_added_to_hass()

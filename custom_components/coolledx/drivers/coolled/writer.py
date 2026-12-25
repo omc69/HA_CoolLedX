@@ -78,6 +78,17 @@ class CoolledClient:
             MTU_SPLIT_WRITE if device.use_large_mtu else DEFAULT_SPLIT_WRITE
         )
         self._replies = Notifications(client, UUID_CHAR, settle=0.3)
+        self.ack_writes = False
+
+    def _supports_acked_write(self) -> bool:
+        """Whether transfer packets can be written with response."""
+        try:
+            char = self.client.services.get_characteristic(UUID_CHAR)
+        except Exception:  # noqa: BLE001 - services not resolved
+            char = None
+        properties = list(getattr(char, "properties", None) or [])
+        _LOGGER.debug("Characteristic %s properties: %s", UUID_CHAR, properties)
+        return "write" in properties
 
     async def start_notify(self) -> None:
         await self._replies.__aenter__()
@@ -86,7 +97,13 @@ class CoolledClient:
         await self._replies.__aexit__(None, None, None)
 
     async def _write_raw(self, data: bytes, response: bool = False) -> None:
-        delay = self.write_delay_ms / 1000.0
+        # An acknowledged write cannot be dropped on the way (e.g. by a
+        # Bluetooth proxy), so the app's 15 ms pacing is enough then.
+        delay = (
+            min(self.write_delay_ms, PACKET_DELAY_MS)
+            if response
+            else self.write_delay_ms
+        ) / 1000.0
         for offset in range(0, len(data), self.split_write):
             chunk = data[offset : offset + self.split_write]
             await guarded_write(
@@ -95,9 +112,11 @@ class CoolledClient:
             if delay > 0:
                 await sleep(delay)
 
-    async def _write(self, data: bytes, wait_response: bool = False) -> list[int]:
+    async def _write(
+        self, data: bytes, wait_response: bool = False, acked: bool = False
+    ) -> list[int]:
         self._replies.clear()
-        await self._write_raw(data)
+        await self._write_raw(data, response=acked)
         if not wait_response:
             return []
         frame = await self._replies.next(RESPONSE_TIMEOUT_S, step="response")
@@ -113,6 +132,7 @@ class CoolledClient:
             except Exception as err:
                 _LOGGER.debug("MTU request failed: %s", err)
         await self.start_notify()
+        self.ack_writes = self._supports_acked_write()
         if self.device.requires_password:
             with self.trace.timed("auth"):
                 response = await self._write(
@@ -143,16 +163,33 @@ class CoolledClient:
         await self._write(cmd_music(heights, colors))
 
     async def _send_chunked_transfer(self, frames: list[bytes]) -> None:
-        """Send transfer packets, resending one that is refused or unanswered.
+        """Send transfer packets the way the CoolLED app does.
 
-        Like the CoolLED app, a packet is sent again (up to MAX_PACKET_RETRIES
-        times) when the sign rejects it or does not answer within
-        RESPONSE_TIMEOUT_S. A write that itself times out is not retried here.
+        A packet the sign rejects or does not answer within RESPONSE_TIMEOUT_S
+        is sent again, up to MAX_PACKET_RETRIES times; after that the whole
+        transfer starts over from packet 0, again up to MAX_PACKET_RETRIES
+        times. A write that itself times out is not retried here.
         """
+        for restart in range(MAX_PACKET_RETRIES):
+            try:
+                await self._send_frames_once(frames)
+                return
+            except NotificationTimeout as err:
+                if isinstance(err, WriteTimeout) or restart == MAX_PACKET_RETRIES - 1:
+                    raise
+                _LOGGER.debug(
+                    "Transfer restarts from packet 1 (%s/%s)",
+                    restart + 1,
+                    MAX_PACKET_RETRIES - 1,
+                )
+
+    async def _send_frames_once(self, frames: list[bytes]) -> None:
         for index, frame in enumerate(frames):
             for attempt in range(1, MAX_PACKET_RETRIES + 1):
                 try:
-                    response = await self._write(frame, wait_response=True)
+                    response = await self._write(
+                        frame, wait_response=True, acked=self.ack_writes
+                    )
                 except NotificationTimeout as err:
                     if isinstance(err, WriteTimeout) or attempt == MAX_PACKET_RETRIES:
                         raise
